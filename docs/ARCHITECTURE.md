@@ -71,6 +71,13 @@ distributions.
   `generator_statistics_manifest.json`.
 - Generated presentation meshes are visualization copies; their manifest
   records zero source-coordinate change.
-- Every exported 4D case preserves branch point correspondence and exact
-  LMCA-to-LAD/LCX junctions at every phase.
+- Every exported 4D case preserves branch point counts and exact
+  LMCA-to-LAD/LCX junctions at every phase. Per-phase arc-length resampling is
+  not material/tissue tracking.
+- The historical motion law closes in position but has a seam velocity jump;
+  the separately evaluated C1 alternative is not adopted.
 - Engineering validation does not constitute clinical validation.
+
+Later matched comparisons and held-out results are documented in
+[PUBLICATION_EVIDENCE.md](PUBLICATION_EVIDENCE.md); historical release artifacts
+are not overwritten by maintenance or manuscript packaging.

@@ -18,6 +18,11 @@ htmlcov/
 build/
 dist/
 *.egg-info/
+.tmp/
+
+# Protected source data and local publication uploads are not repository assets.
+/data/
+/latex_upload/
 
 # Generated datasets and visualizations. Keep only the compact, reproducible LCA
 # release evidence listed below; source data, trial runs and bulk cohorts remain

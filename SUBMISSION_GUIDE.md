@@ -8,9 +8,9 @@ statistical cohort, applies controlled focal/diffuse/tandem stenosis, adds
 ellipsoid-relative cardiac motion and phase-dependent radius pulsatility, and
 exports a portable 4D tensor plus ParaView files.
 
-The project deliberately does not label the unresolved disconnected RCA data
-as a population model. The separate RCA utilities are retained for future
-work, but RCA is outside this release's statistical-generation contract.
+RCA is outside the generated representation. In the validated preprocessing
+route it can provide auxiliary crown support; it is never part of the 81-D
+PCA vector. See [scientific evidence provenance](docs/PUBLICATION_EVIDENCE.md).
 
 ## Five-minute run
 
@@ -18,12 +18,12 @@ From the repository root in PowerShell:
 
 ```powershell
 .\.venv\Scripts\python.exe -m unittest tests.test_integrated_4d_generator -v
-.\.venv\Scripts\python.exe -m vessel_tree_generator demo --output-dir submission_release\demo_cases --clean
-.\.venv\Scripts\python.exe -m vessel_tree_generator verify --input-dir submission_release\demo_cases\focal_lad
+.\.venv\Scripts\python.exe -m vessel_tree_generator demo --output-dir ..\coronary_outputs\demo_cases
+.\.venv\Scripts\python.exe -m vessel_tree_generator verify --input-dir ..\coronary_outputs\demo_cases\focal_lad
 .\.venv\Scripts\python.exe -m vessel_tree_generator visualize `
-  --input-dir submission_release\demo_cases\focal_lad --clean --standalone-html
+  --input-dir ..\coronary_outputs\demo_cases\focal_lad --standalone-html
 .\.venv\Scripts\python.exe -m vessel_tree_generator compare `
-  --input-dir submission_release\demo_cases
+  --input-dir ..\coronary_outputs\demo_cases
 ```
 
 Generate one custom case:
@@ -31,14 +31,14 @@ Generate one custom case:
 ```powershell
 .\.venv\Scripts\python.exe -m vessel_tree_generator generate `
   --output-dir my_focal_case --preset focal --branch LAD `
-  --position 0.45 --length 0.12 --severity 0.65 --seed 20260822 --clean
+  --position 0.45 --length 0.12 --severity 0.65 --seed 20260822
 ```
 
 Or supply a disease file:
 
 ```powershell
 .\.venv\Scripts\python.exe -m vessel_tree_generator generate `
-  --output-dir my_case --config examples\disease_tandem_lad.json --clean
+  --output-dir my_case --config examples\disease_tandem_lad.json
 ```
 
 For a clean Python environment, create a virtual environment and run
@@ -123,7 +123,7 @@ phase contains the same points in the same order.
 - Motion defaults are 14% radial contraction, 10% longitudinal shortening,
   10-degree base-to-apex torsion, and peak systole at normalized phase 0.35.
 - Static generation uses a case-matched empirical baseline with a conservative
-  PCA innovation scale of 0.04, calibrated on the full 52-case eligible cohort.
+  PCA innovation scale of 0.04, fixed for the verified evaluation.
 - All defaults are explicit research-prototype parameters, not learned clinical
   claims. Every parameter can be audited in `metadata.json`.
 
@@ -143,22 +143,22 @@ Known limitations:
 - No flow/CFD, vessel wall, side branches, or clinical outcome prediction.
 - Engineering tests and anatomical gates do not constitute clinical validation.
 
-## Population and final-audit commands
+## Recorded artifacts and maintenance
 
 ```powershell
-.\.venv\Scripts\python.exe pipeline.py generate --count 52 --pca-scale 0.04 --clean
-.\.venv\Scripts\python.exe pipeline.py validate --clean
-.\.venv\Scripts\python.exe pipeline.py novelty-validate
-.\.venv\Scripts\python.exe pipeline.py holdout-validate
-.\.venv\Scripts\python.exe pipeline.py audit-final
+.\.venv\Scripts\python.exe tools\verify_final_deliverable.py
+.\.venv\Scripts\python.exe tools\check_python_syntax.py
 ```
 
-The last three commands write non-identity/nearest-training metrics, a
-source-grouped five-fold internal holdout (never called external validation),
-the verified 200 → 191 → 181 → 65 → 52 funnel, original two-plane/two-ellipse
-evidence, PCA recomputation, VTK readback, and release figures. Ten stored 4D
-frames mean nine independent geometric positions plus the repeated phase-1
-closure frame.
+These are read-only artifact and syntax checks. The `pipeline.py` model-building,
+cohort generation and audit commands can overwrite canonical outputs or fit
+models. Use a separately authorized isolated workspace for those workflows;
+do not rerun them as repository cleanup. The historical development funnel is
+200 → 191 → 181 → 65 → 52; the later frozen held-out and comparator results are
+documented in [PUBLICATION_EVIDENCE.md](docs/PUBLICATION_EVIDENCE.md).
+Ten stored historical frames contain nine distinct geometric positions and a
+repeated closure frame; closure does not imply continuous velocity or
+physiological calibration.
 
 ## Presentation path
 

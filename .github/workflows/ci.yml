@@ -19,7 +19,7 @@ jobs:
         run: python -m pytest -q
       - name: README images
         run: python tools/verify_readme_assets.py
-      - name: Compile
-        run: python -m compileall -q vessel_tree_generator pca_ssm_vessel_tree_generator tests tools
+      - name: Syntax without bytecode
+        run: python tools/check_python_syntax.py
       - name: Dependency check
         run: python -m pip check
